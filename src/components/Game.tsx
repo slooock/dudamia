@@ -96,6 +96,17 @@ function Icon({ children }: { children: React.ReactNode }) {
   return <span aria-hidden="true" className="icon-glyph">{children}</span>;
 }
 
+function SpotifyIcon() {
+  return (
+    <svg aria-hidden="true" className="spotify-icon" viewBox="0 0 24 24">
+      <path
+        fill="currentColor"
+        d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.04 8.5-.59 11.66 1.34.35.22.46.68.25 1.03Zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.55-11.97-1.4a.94.94 0 1 1-.54-1.8c4.36-1.31 9.78-.68 13.49 1.6.44.27.58.85.31 1.29Zm.13-3.4C15.23 8.33 8.84 8.1 5.15 9.2a1.13 1.13 0 0 1-.65-2.16c4.24-1.28 11.3-1 15.75 1.64a1.13 1.13 0 0 1-1.15 1.95Z"
+      />
+    </svg>
+  );
+}
+
 function MariaPortrait({ variant = 0 }: { variant?: number }) {
   const src = MARIA_PORTRAITS[Math.abs(variant) % MARIA_PORTRAITS.length];
   return <Image className="maria-portrait" src={src} alt="" width={640} height={640} loading="eager" unoptimized aria-hidden="true" />;
@@ -127,7 +138,7 @@ export function Game() {
   const [hintIndex, setHintIndex] = useState<number | null>(null);
   const [victoryOpen, setVictoryOpen] = useState(false);
   const [motivation, setMotivation] = useState(MOTIVATIONAL_MESSAGES[0]);
-  const motivationIndexRef = useRef(0);
+  const usedMotivationIndexesRef = useRef(new Set<number>());
   const wasCompletedRef = useRef(false);
 
   useEffect(() => {
@@ -353,11 +364,17 @@ export function Game() {
 
   useEffect(() => {
     if (completed && !wasCompletedRef.current) {
-      let nextIndex = Math.floor(Math.random() * MOTIVATIONAL_MESSAGES.length);
-      while (MOTIVATIONAL_MESSAGES.length > 1 && nextIndex === motivationIndexRef.current) {
-        nextIndex = Math.floor(Math.random() * MOTIVATIONAL_MESSAGES.length);
+      const usedIndexes = usedMotivationIndexesRef.current;
+      if (usedIndexes.size >= MOTIVATIONAL_MESSAGES.length) {
+        usedIndexes.clear();
       }
-      motivationIndexRef.current = nextIndex;
+
+      const availableIndexes = MOTIVATIONAL_MESSAGES
+        .map((_, index) => index)
+        .filter((index) => !usedIndexes.has(index));
+      const nextIndex = availableIndexes[Math.floor(Math.random() * availableIndexes.length)];
+
+      usedIndexes.add(nextIndex);
       setMotivation(MOTIVATIONAL_MESSAGES[nextIndex]);
       setVictoryOpen(true);
     }
@@ -378,7 +395,19 @@ export function Game() {
           <span className="brand-mark">🐱</span>
           <span><strong>DudaMia</strong><small>Logic puzzle</small></span>
         </a>
-        <button className="round-button menu" aria-label="Abrir menu"><Icon>☰</Icon></button>
+        <a
+          className="spotify-link"
+          href="https://open.spotify.com/track/6xOUGzMIalXyo3ZzFsvXi1?si=07d99508f0524640"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Ouvir Não Te Abandono, de Esdras Gondim, no Spotify"
+        >
+          <SpotifyIcon />
+          <span className="spotify-track">
+            <strong>Não Te Abandono</strong>
+            <small>Esdras Gondim</small>
+          </span>
+        </a>
       </header>
 
       <section className="game-shell" id="game">

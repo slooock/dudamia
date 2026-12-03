@@ -26,6 +26,14 @@ button { color: inherit; }
 .brand-mark, .cat-face, .placed-cat, .modal-cat, .mini-portrait { overflow: hidden; }
 .brand strong { display: block; font-family: "Nunito", sans-serif; font-size: 18px; line-height: 1; }
 .brand small { display: block; color: #8d7e78; margin-top: 5px; font-size: 12px; }
+.spotify-link { min-width: 0; padding: 8px 13px 8px 9px; display: flex; align-items: center; gap: 10px; color: var(--ink); background: #f7fbf6; border: 1px solid #dce8db; border-radius: 18px; text-decoration: none; box-shadow: 0 4px 12px rgba(72,51,45,.07); transition: transform .18s, box-shadow .18s, border-color .18s; }
+.spotify-link:hover { transform: translateY(-2px); border-color: #b9d5b8; box-shadow: 0 7px 18px rgba(72,51,45,.12); }
+.spotify-link:focus-visible { outline: 3px solid #1ed760; outline-offset: 3px; }
+.spotify-icon { flex: 0 0 auto; width: 32px; height: 32px; color: #1ed760; }
+.spotify-track { min-width: 0; display: block; }
+.spotify-track strong, .spotify-track small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spotify-track strong { max-width: 180px; font-size: 13px; line-height: 1.15; }
+.spotify-track small { max-width: 180px; margin-top: 3px; color: #6f7b6e; font-size: 11px; }
 .round-button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #e3ddd6; background: white; display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 12px rgba(72,51,45,.08); transition: transform .18s, box-shadow .18s; }
 .round-button:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(72,51,45,.13); }
 .round-button:disabled { opacity: .35; cursor: not-allowed; transform: none; }
@@ -139,6 +147,14 @@ footer p { font-size: 13px; }
 
 @media (max-width: 420px) {
   .site-header { padding: 0 17px; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 10px; }
+  .brand strong { font-size: 16px; }
+  .brand small { font-size: 10px; }
+  .spotify-link { max-width: 165px; padding: 7px 10px 7px 7px; gap: 7px; border-radius: 15px; }
+  .spotify-icon { width: 28px; height: 28px; }
+  .spotify-track strong { font-size: 11px; }
+  .spotify-track small { font-size: 10px; }
   .game-actions { gap: 7px; }
   .game-actions .round-button { width: 41px; height: 41px; }
   .board { gap: 5px; }
